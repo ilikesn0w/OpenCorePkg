@@ -167,6 +167,10 @@ OcKernelApplyPatches (
       OcKernelApplyQuirk (KernelQuirkForceAquantiaEthernet, CacheType, DarwinVersion, Context, NULL);
     }
 
+    if (Config->Kernel.Quirks.ForceRealtekEthernet) {
+      OcKernelApplyQuirk (KernelQuirkForceRealtekEthernet, CacheType, DarwinVersion, Context, NULL);
+    }
+
     if (Config->Kernel.Quirks.ForceSecureBootScheme) {
       OcKernelApplyQuirk (KernelQuirkForceSecureBootScheme, CacheType, DarwinVersion, Context, NULL);
     }

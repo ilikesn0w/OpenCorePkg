@@ -2794,6 +2794,221 @@ PatchAquantiaEthernet (
   return Status;
 }
 
+//
+// Note: Used both by 1 and 2 patches.
+//
+STATIC
+CONST UINT8
+  mRealtekEthernetFind[] = {
+  0x41, 0x83, 0xf8, 0x58, 0x75 ///< jnz
+};
+
+//
+// Note: Used both by 1 and 2 patches.
+//
+STATIC
+CONST UINT8
+  mRealtekEthernetReplace[] = {
+  0x41, 0x83, 0xf8, 0x58, 0x74 ///< jz
+};
+
+STATIC
+PATCHER_GENERIC_PATCH
+  mRealtekEthernetPatch1 = {
+  .Comment     = DEBUG_POINTER ("Allow IRQ mapping. Bypass check re_type for 0x58 (jnz->jz)"),
+  .Base        = "__ZN15AppleEthernetRL20initializeIrqMappingEv",
+  .Find        = mRealtekEthernetFind,
+  .Mask        = NULL,
+  .Replace     = mRealtekEthernetReplace,
+  .ReplaceMask = NULL,
+  .Size        = sizeof (mRealtekEthernetFind),
+  .Count       = 1,
+  .Skip        = 0
+};
+
+STATIC
+PATCHER_GENERIC_PATCH
+  mRealtekEthernetPatch2 = {
+  .Comment     = DEBUG_POINTER ("Allow PTP offset mapping. Bypass check re_type for 0x58 (jnz->jz)"),
+  .Base        = "__ZN15AppleEthernetRL26initializePtpOffsetMappingEv",
+  .Find        = mRealtekEthernetFind,
+  .Mask        = NULL,
+  .Replace     = mRealtekEthernetReplace,
+  .ReplaceMask = NULL,
+  .Size        = sizeof (mRealtekEthernetFind),
+  .Count       = 1,
+  .Skip        = 0
+};
+
+STATIC
+CONST UINT8
+  mRealtekEthernetFind3[] = {
+  0xb1, 0x01, 0xb2, 0x02, 0xeb, 0x40, 0xb1, 0x01,
+  0xb2, 0x03, 0xeb, 0x3a, 0xb1, 0x01, 0xb2, 0x05
+};
+
+STATIC
+CONST UINT8
+  mRealtekEthernetReplace3[] = {
+  0xb1, 0x00, 0xb2, 0x02, 0xeb, 0x40, 0xb1, 0x01,
+  0xb2, 0x03, 0xeb, 0x3a, 0xb1, 0x01, 0xb2, 0x05
+};
+
+STATIC
+PATCHER_GENERIC_PATCH
+  mRealtekEthernetPatch3 = {
+  .Comment     = DEBUG_POINTER ("change reserved[3] to enable imr 8125 in re_stop"),
+  .Base        = "__Z25re_init_software_variableP8re_softc",
+  .Find        = mRealtekEthernetFind3,
+  .Mask        = NULL,
+  .Replace     = mRealtekEthernetReplace3,
+  .ReplaceMask = NULL,
+  .Size        = sizeof (mRealtekEthernetFind3),
+  .Count       = 1,
+  .Skip        = 0
+};
+
+STATIC
+CONST UINT8
+  mRealtekEthernetFind4[] = {
+  0x3d, 0x00, 0x00, 0x80, 0x70, 0x74, 0x0b, 0x3d,
+  0x00, 0x00, 0x90, 0x6c, 0x0f, 0x85, 0xc8, 0x00
+};
+
+STATIC
+CONST UINT8
+  mRealtekEthernetReplace4[] = {
+  0x3d, 0x00, 0x00, 0x10, 0x64, 0x74, 0x0b, 0x3d,
+  0x00, 0x00, 0x90, 0x6c, 0x0f, 0x85, 0xc8, 0x00
+};
+
+STATIC
+PATCHER_GENERIC_PATCH
+  mRealtekEthernetPatch4 = {
+  .Comment     = DEBUG_POINTER ("ipc enable 1"),
+  .Base        = "__ZN15AppleEthernetRL23initializeIpcCmdMappingEv",
+  .Find        = mRealtekEthernetFind4,
+  .Mask        = NULL,
+  .Replace     = mRealtekEthernetReplace4,
+  .ReplaceMask = NULL,
+  .Size        = sizeof (mRealtekEthernetFind4),
+  .Count       = 1,
+  .Skip        = 0
+};
+
+STATIC
+CONST UINT8
+  mRealtekEthernetFind5[] = {
+  0x3d, 0x00, 0x00, 0x80, 0x70, 0x74, 0x07, 0x3d,
+  0x00, 0x00, 0x90, 0x6c, 0x75, 0x07, 0xc6, 0x83
+};
+
+STATIC
+CONST UINT8
+  mRealtekEthernetReplace5[] = {
+  0x3d, 0x00, 0x00, 0x10, 0x64, 0x74, 0x07, 0x3d,
+  0x00, 0x00, 0x90, 0x6c, 0x75, 0x07, 0xc6, 0x83
+};
+
+STATIC
+PATCHER_GENERIC_PATCH
+  mRealtekEthernetPatch5 = {
+  .Comment     = DEBUG_POINTER ("ipc enable 2"),
+  .Base        = "__ZN15AppleEthernetRL14readIPCVersionEv",
+  .Find        = mRealtekEthernetFind5,
+  .Mask        = NULL,
+  .Replace     = mRealtekEthernetReplace5,
+  .ReplaceMask = NULL,
+  .Size        = sizeof (mRealtekEthernetFind5),
+  .Count       = 1,
+  .Skip        = 0
+};
+
+//
+// Note: Used both by 6 and 7 patches.
+//
+STATIC
+CONST UINT8
+  mRealtekEthernetReplace6[] = {
+  0x31, 0xc0, 0xc3, 0x90
+};
+
+STATIC
+PATCHER_GENERIC_PATCH
+  mRealtekEthernetPatch6 = {
+  .Comment     = DEBUG_POINTER ("disable fw update"),
+  .Base        = "__ZN15AppleEthernetRL18initializeFirmwareEv",
+  .Find        = NULL,
+  .Mask        = NULL,
+  .Replace     = mRealtekEthernetReplace6,
+  .ReplaceMask = NULL,
+  .Size        = sizeof (mRealtekEthernetReplace6),
+  .Count       = 1,
+  .Skip        = 0
+};
+
+STATIC
+PATCHER_GENERIC_PATCH
+  mRealtekEthernetPatch7 = {
+  .Comment     = DEBUG_POINTER ("disable getting platform mac address from ioreg, use HW"),
+  .Base        = "__Z27re_get_platform_mac_addressP8re_softcPh",
+  .Find        = NULL,
+  .Mask        = NULL,
+  .Replace     = mRealtekEthernetReplace6,
+  .ReplaceMask = NULL,
+  .Size        = sizeof (mRealtekEthernetReplace6),
+  .Count       = 1,
+  .Skip        = 0
+};
+
+STATIC
+PATCHER_GENERIC_PATCH *
+  mRealtekEthernetPatches[] = {
+  &mRealtekEthernetPatch1,
+  &mRealtekEthernetPatch2,
+  &mRealtekEthernetPatch3,
+  &mRealtekEthernetPatch4,
+  &mRealtekEthernetPatch5,
+  &mRealtekEthernetPatch6,
+  &mRealtekEthernetPatch7
+};
+
+STATIC
+EFI_STATUS
+PatchRealtekEthernet (
+  IN OUT PATCHER_CONTEXT  *Patcher OPTIONAL,
+  IN     UINT32           KernelVersion
+  )
+{
+  EFI_STATUS  Status;
+  UINTN       Index;
+
+  //
+  // This patch should not be applied before macOS 26.
+  //
+  if (!OcMatchDarwinVersion (KernelVersion, KERNEL_VERSION_TAHOE_MIN, 0)) {
+    DEBUG ((DEBUG_INFO, "OCAK: [OK] Skipping patching RealtekEthernet on %u\n", KernelVersion));
+    return EFI_SUCCESS;
+  }
+
+  if (Patcher == NULL) {
+    DEBUG ((DEBUG_INFO, "OCAK: [OK] Skipping %a on NULL Patcher on %u\n", __func__, KernelVersion));
+    return EFI_NOT_FOUND;
+  }
+
+  for (Index = 0; Index < ARRAY_SIZE (mRealtekEthernetPatches); ++Index) {
+    Status = PatcherApplyGenericPatch (Patcher, mRealtekEthernetPatches[Index]);
+    if (EFI_ERROR (Status)) {
+      DEBUG ((DEBUG_INFO, "OCAK: [FAIL] Failed to apply Realtek Ethernet patch #%u - %r\n", (UINT32)Index, Status));
+      return Status;
+    }
+
+    DEBUG ((DEBUG_INFO, "OCAK: [OK] Patch success Realtek Ethernet patch #%u\n", (UINT32)Index));
+  }
+
+  return EFI_SUCCESS;
+}
+
 STATIC
 EFI_STATUS
 PatchForceSecureBootScheme (
@@ -2991,6 +3206,7 @@ KERNEL_QUIRK  gKernelQuirks[] = {
   [KernelQuirkExtendBTFeatureFlags]    = { "com.apple.iokit.IOBluetoothFamily",             PatchBTFeatureFlags         },
   [KernelQuirkExternalDiskIcons]       = { "com.apple.driver.AppleAHCIPort",                PatchForceInternalDiskIcons },
   [KernelQuirkForceAquantiaEthernet]   = { "com.apple.driver.AppleEthernetAquantiaAqtion",  PatchAquantiaEthernet       },
+  [KernelQuirkForceRealtekEthernet]    = { "com.apple.driver.AppleEthernetRL",              PatchRealtekEthernet        },
   [KernelQuirkForceSecureBootScheme]   = { "com.apple.security.AppleImage4",                PatchForceSecureBootScheme  },
   [KernelQuirkIncreasePciBarSize]      = { "com.apple.iokit.IOPCIFamily",                   PatchIncreasePciBarSize     },
   [KernelQuirkLapicKernelPanic]        = { NULL,                                            PatchLapicKernelPanic       },

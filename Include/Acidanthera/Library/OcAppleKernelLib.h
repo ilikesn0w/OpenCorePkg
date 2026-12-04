@@ -586,6 +586,10 @@ typedef enum {
   //
   KernelQuirkForceAquantiaEthernet,
   //
+  // Enable Realtek RTL8125, RTL8126 and RTL8127 support.
+  //
+  KernelQuirkForceRealtekEthernet,
+  //
   // Force SecureBoot support for all CPUs.
   //
   KernelQuirkForceSecureBootScheme,
