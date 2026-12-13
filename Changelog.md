@@ -6,6 +6,16 @@ OpenCore Changelog
 - Fixed not detecting CD/DVD media type in boot picker leading to incorrect icon selection, thx @ilikesn0w
 - Fixed legacy IOHIDSystem kext linkage handling when injecting into prelinked kernel collections
 - Added SlingKicker tool, thx @ilikesn0w
+- Added SimpleTextInputEx protocol on top of AppleEvent, thx @ilikesn0w
+- Fixed OpenCanopy compatibility with older AppleEvent from Mac Firmware, thx @ilikesn0w
+- Fixed potential incorrect memory map size with RebuildAppleMemoryMap enabled, thx @Ersiter
+- Fixed potential incorrect memory map size with SyncRuntimePermissions enabled
+- Added SdCard icon to OpenCanopy, thx @ilikesn0w
+- Fixed booter patch compatibility with modern UEFI firmware supporting W^X, thx @cook0001
+- Added disc tray ejection/injection on supported firmware on F12, thx @ilikesn0w
+- Fixed OpenHfsPlus failing to files with more than 8 fragments, thx @startergo
+- Fixed ProvideCurrentCpuInfo quirk on select laptop CPUs with E-cores, thx @lzhoang2801
+- Added ChassisType and DeviceColors platform information configuration, thx @ilikesn0w
 
 #### v1.0.8
 - Fixed macrecovery utility on Windows, thx @pzhlkj6612

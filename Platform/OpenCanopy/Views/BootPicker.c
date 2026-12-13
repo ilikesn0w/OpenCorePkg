@@ -1172,6 +1172,17 @@ InternalBootPickerViewKeyEvent (
     return;
   }
 
+  if (KeyEvent->OcKeyCode == OC_INPUT_TOGGLE_REMOVABLE_MEDIA_DRIVE) {
+    if (OcToggleRemovableMediaDrive ()) {
+      //
+      // TODO: Replace with normal hotplug.
+      //
+      Context->Refresh = TRUE;
+    }
+
+    return;
+  }
+
   Entry = InternalGetVolumeEntry (mBootPicker.SelectedIndex);
 
   FocusChangedObj = InternalFocusKeyHandler (
@@ -1659,6 +1670,8 @@ BootPickerEntriesSet (
 
       if (Entry->IsCdrom) {
         SuggestedIcon = &GuiContext->Icons[ICON_GENERIC_CD][ICON_TYPE_BASE];
+      } else if (Entry->IsSdCard) {
+        SuggestedIcon = &GuiContext->Icons[ICON_SD_CARD][ICON_TYPE_BASE];
       } else if (Entry->Type == OC_BOOT_EXTERNAL_OS) {
         SuggestedIcon = &GuiContext->Icons[ICON_OTHER][IconTypeIndex];
       } else if ((Entry->Type & (OC_BOOT_EXTERNAL_TOOL | OC_BOOT_SYSTEM)) != 0) {

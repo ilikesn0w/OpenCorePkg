@@ -40,6 +40,8 @@ AppleMapPrepareKernelJump32 (
   UINT8    *KernelEntry;
   UINT32   Offset;
   BOOLEAN  Found;
+  BOOLEAN  InterruptState;
+  BOOLEAN  WriteProtected;
 
   //
   // There is no reason to patch the kernel when we do not need it.
@@ -103,10 +105,13 @@ AppleMapPrepareKernelJump32 (
     CpuDeadLoop ();
   }
 
-  KernelEntry    = (VOID *)(UINTN)(KERNEL_BASE_PADDR + Offset);
+  KernelEntry = (VOID *)(UINTN)(KERNEL_BASE_PADDR + Offset);
+  Offset      = (UINTN)((UINTN)AsmAppleMapPrepareKernelState32 - (UINTN)KernelEntry - 5);
+
+  OcDisableWriteProtection (&InterruptState, &WriteProtected);
   KernelEntry[0] = 0xE8; ///< call
-  Offset         = (UINTN)((UINTN)AsmAppleMapPrepareKernelState32 - (UINTN)KernelEntry - 5);
   CopyMem (&KernelEntry[1], &Offset, sizeof (UINT32));
+  OcRestoreWriteProtection (InterruptState, WriteProtected);
 }
 
 UINTN
