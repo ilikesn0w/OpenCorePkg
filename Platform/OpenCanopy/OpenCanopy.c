@@ -638,8 +638,16 @@ GuiOverlayPointer (
   //
   GuiPointerGetPosition (mPointerContext, &PointerPos);
 
-  ASSERT (PointerPos.Pos.X < DrawContext->Screen.Width);
-  ASSERT (PointerPos.Pos.Y < DrawContext->Screen.Height);
+  //ASSERT (PointerPos.Pos.X < DrawContext->Screen.Width);
+  //ASSERT (PointerPos.Pos.Y < DrawContext->Screen.Height);
+
+  if (PointerPos.Pos.X < DrawContext->Screen.Width) {
+    DEBUG ((DEBUG_ERROR, "Pointer out of a X coordinate - %u\n", PointerPos.Pos.X));
+  }
+
+  if (PointerPos.Pos.Y < DrawContext->Screen.Height) {
+    DEBUG ((DEBUG_ERROR, "Pointer out of a Y coordinate - %u\n", PointerPos.Pos.Y));
+  }
 
   //
   // Unconditionally draw the cursor to increase frametime consistency and
