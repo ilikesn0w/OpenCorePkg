@@ -87,6 +87,7 @@
   OcAppleKeysLib|OpenCorePkg/Library/OcAppleKeysLib/OcAppleKeysLib.inf
   OcAppleRamDiskLib|OpenCorePkg/Library/OcAppleRamDiskLib/OcAppleRamDiskLib.inf
   OcAppleSecureBootLib|OpenCorePkg/Library/OcAppleSecureBootLib/OcAppleSecureBootLib.inf
+  OcAppleSystemInfoLib|OpenCorePkg/Library/OcAppleSystemInfoLib/OcAppleSystemInfoLib.inf
   OcAppleUserInterfaceThemeLib|OpenCorePkg/Library/OcAppleUserInterfaceThemeLib/OcAppleUserInterfaceThemeLib.inf
   OcAudioLib|OpenCorePkg/Library/OcAudioLib/OcAudioLib.inf
   OcBlitLib|OpenCorePkg/Library/OcBlitLib/OcBlitLib.inf
@@ -258,6 +259,7 @@
   OpenCorePkg/Library/OcAppleKeyMapLib/OcAppleKeyMapLib.inf
   OpenCorePkg/Library/OcAppleRamDiskLib/OcAppleRamDiskLib.inf
   OpenCorePkg/Library/OcAppleSecureBootLib/OcAppleSecureBootLib.inf
+  OpenCorePkg/Library/OcAppleSystemInfoLib/OcAppleSystemInfoLib.inf
   OpenCorePkg/Library/OcAppleUserInterfaceThemeLib/OcAppleUserInterfaceThemeLib.inf
   OpenCorePkg/Library/OcAudioLib/OcAudioLib.inf
   OpenCorePkg/Library/OcBlitLib/OcBlitLib.inf

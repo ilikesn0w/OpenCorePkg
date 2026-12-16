@@ -86,6 +86,7 @@
   OcAppleKernelLib
   OcAppleKeyMapLib
   OcAppleSecureBootLib
+  OcAppleSystemInfoLib
   OcAppleUserInterfaceThemeLib
   OcBootManagementLib
   OcConfigurationLib

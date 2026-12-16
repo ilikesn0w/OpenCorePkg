@@ -2442,6 +2442,8 @@
 			<false/>
 			<key>AppleSmcIo</key>
 			<false/>
+			<key>AppleSystemInfo</key>
+			<false/>
 			<key>AppleUserInterfaceTheme</key>
 			<false/>
 			<key>DataHub</key>

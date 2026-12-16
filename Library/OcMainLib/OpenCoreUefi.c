@@ -32,6 +32,7 @@ WITHOUT WARRANTIES OR REPRESENTATIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED.
 #include <Library/OcAppleImg4Lib.h>
 #include <Library/OcAppleKeyMapLib.h>
 #include <Library/OcAppleSecureBootLib.h>
+#include <Library/OcAppleSystemInfoLib.h>
 #include <Library/OcAppleUserInterfaceThemeLib.h>
 #include <Library/OcConsoleLib.h>
 #include <Library/OcCpuLib.h>
@@ -497,6 +498,10 @@ OcReinstallProtocols (
 
   if (OcAppleEg2InfoInstallProtocol (Config->Uefi.ProtocolOverrides.AppleEg2Info) == NULL) {
     DEBUG ((DEBUG_INFO, "OC: Failed to install eg2 info protocol\n"));
+  }
+
+  if (OcAppleSystemInfoInstallProtocol (Config->Uefi.ProtocolOverrides.AppleSystemInfo) == NULL) {
+    DEBUG ((DEBUG_INFO, "OC: Failed to install apple system info protocol\n"));
   }
 }
 

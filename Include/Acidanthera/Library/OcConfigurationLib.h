@@ -735,6 +735,7 @@ OC_DECLARE (OC_UEFI_OUTPUT)
   _(BOOLEAN                     , AppleRtcRam                 ,     , FALSE  , ()) \
   _(BOOLEAN                     , AppleSecureBoot             ,     , FALSE  , ()) \
   _(BOOLEAN                     , AppleSmcIo                  ,     , FALSE  , ()) \
+  _(BOOLEAN                     , AppleSystemInfo             ,     , FALSE  , ()) \
   _(BOOLEAN                     , AppleUserInterfaceTheme     ,     , FALSE  , ()) \
   _(BOOLEAN                     , DataHub                     ,     , FALSE  , ()) \
   _(BOOLEAN                     , DeviceProperties            ,     , FALSE  , ()) \

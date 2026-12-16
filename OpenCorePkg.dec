@@ -899,6 +899,9 @@
   OcAppleSecureBootLib|Include/Acidanthera/Library/OcAppleSecureBootLib.h
 
   ##  @libraryclass
+  OcAppleSystemInfoLib|Include/Acidanthera/Library/OcAppleSystemInfoLib.h
+
+  ##  @libraryclass
   OcAppleUserInterfaceThemeLib|Include/Acidanthera/Library/OcAppleUserInterfaceThemeLib.h
 
   ##  @libraryclass
