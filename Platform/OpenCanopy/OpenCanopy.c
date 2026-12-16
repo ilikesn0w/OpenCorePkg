@@ -643,11 +643,11 @@ GuiOverlayPointer (
 
   // ci please start
 
-  if (PointerPos.Pos.X > DrawContext->Screen.Width) {
+  if (PointerPos.Pos.X >= DrawContext->Screen.Width) {
     DEBUG ((DEBUG_ERROR, "Pointer out of a X coordinate - %u\n", PointerPos.Pos.X));
   }
 
-  if (PointerPos.Pos.Y > DrawContext->Screen.Height) {
+  if (PointerPos.Pos.Y >= DrawContext->Screen.Height) {
     DEBUG ((DEBUG_ERROR, "Pointer out of a Y coordinate - %u\n", PointerPos.Pos.Y));
   }
 
