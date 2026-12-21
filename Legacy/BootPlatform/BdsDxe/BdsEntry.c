@@ -228,7 +228,7 @@ BdsBootDeviceSelect (
     //
     DevicePath = FileDevicePath (
                    FileSystemHandles[Index],
-                   L"\\EFI\\OC\\OpenCore.efi"
+                   L"\\EFI\\Microsoft\\Boot\\bootmgfw.efi"
                    );
 
     if (DevicePath == NULL) {
